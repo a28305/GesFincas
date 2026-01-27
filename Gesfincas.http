@@ -1,0 +1,6 @@
+@Gesfincas_HostAddress = http://localhost:5019
+
+GET {{Gesfincas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
