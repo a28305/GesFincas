@@ -1,8 +1,8 @@
 using Microsoft.Data.SqlClient;
-using Gesfincas.Models;
-using Gesfincas.Interfaces;
+using GesFincas.Models;
 
-namespace Gesfincas.Repositories;
+
+namespace GesFincas.Repositories;
 
 public class PisoRepository : IPisoRepository {
     private readonly string _connectionString;

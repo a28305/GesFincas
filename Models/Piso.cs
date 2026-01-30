@@ -1,4 +1,4 @@
-namespace Gesfincas.Models;
+namespace GesFincas.Models;
 
 public class Piso {
     public int Id_piso { get; set; } // Coincide con tu PK

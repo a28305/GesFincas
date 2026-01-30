@@ -2,7 +2,8 @@ using Microsoft.Data.SqlClient;
 using GesFincas.Models;
 using System.Data;
 
-namespace Gesfincas.Repositories;
+namespace GesFincas.Repositories;
+
 
 public class UserRepository : IUserRepository {
     private readonly string _connectionString;
@@ -22,7 +23,7 @@ public class UserRepository : IUserRepository {
         
         if (await reader.ReadAsync()) {
             return new User {
-                Id = (int)reader["id_user"], // Nombre exacto de tu diagrama
+                Id_user = (int)reader["id_user"], // Nombre exacto de tu diagrama
                 Email = reader["email"].ToString()!,
                 Password = reader["password"].ToString()!,
                 Role = reader["role"].ToString()!

@@ -1,4 +1,4 @@
-namespace Gesfincas.Models;
+namespace GesFincas.Models;
 
 public class Documentacion {
     public int Id_documentacion { get; set; }

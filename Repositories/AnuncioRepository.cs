@@ -1,8 +1,8 @@
 using Microsoft.Data.SqlClient;
-using Gesfincas.Models;
-using Gesfincas.Interfaces;
+using GesFincas.Models;
+using GesFincas.Repositories;
 
-namespace Gesfincas.Repositories;
+namespace GesFincas.Repositories;
 
 public class AnuncioRepository : IAnuncioRepository {
     private readonly string _connectionString;

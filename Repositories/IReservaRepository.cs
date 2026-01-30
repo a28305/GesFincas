@@ -1,6 +1,6 @@
-using Gesfincas.Models;
+using GesFincas.Models;
 
-namespace Gesfincas.Interfaces;
+namespace GesFincas.Repositories;
 
 public interface IReservaRepository {
     Task<IEnumerable<ZonaComun>> GetZonasComunes();
