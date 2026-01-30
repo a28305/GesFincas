@@ -8,7 +8,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
-
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
