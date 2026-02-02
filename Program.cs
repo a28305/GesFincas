@@ -31,18 +31,27 @@ builder.Services.AddSwaggerGen(c => {
     });
 });
 
-// Registro de tus Repositorios
-builder.Services.AddScoped<IUserRepository, UserRepository>();
+// Registro de Repositorios
 builder.Services.AddScoped<IAnuncioRepository, AnuncioRepository>();
-builder.Services.AddScoped<IDocumentacionRepository, DocumentacionRepository>();
 builder.Services.AddScoped<IIncidenciaRepository, IncidenciaRepository>();
 builder.Services.AddScoped<IPagoRepository, PagoRepository>();
+builder.Services.AddScoped<IReservaRepository, ReservaRepository>();
 builder.Services.AddScoped<IPisoRepository, PisoRepository>();
 builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
-builder.Services.AddScoped<IReservaRepository, ReservaRepository>();
+builder.Services.AddScoped<IDocumentacionRepository, DocumentacionRepository>();
+builder.Services.AddScoped<IZonaComunRepository, ZonaComunRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
-// Registro de Servicios
-builder.Services.AddScoped<IAuthService, AuthService>();
+// Registro de Services
+builder.Services.AddScoped<IAnuncioService, AnuncioService>();
+builder.Services.AddScoped<IIncidenciaService, IncidenciaService>();
+builder.Services.AddScoped<IPagoService, PagoService>();
+builder.Services.AddScoped<IReservaService, ReservaService>();
+builder.Services.AddScoped<IPisoService, PisoService>();
+builder.Services.AddScoped<IProveedorService, ProveedorService>();
+builder.Services.AddScoped<IDocumentacionService, DocumentacionService>();
+builder.Services.AddScoped<IAuthService, AuthService>(); // El que ya tenías
+builder.Services.AddScoped<IUserService, UserService>();
 
 // Configuración de Autenticación JWT
 var jwtSettings = builder.Configuration.GetSection("JWT");

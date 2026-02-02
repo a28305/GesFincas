@@ -1,9 +1,11 @@
 using GesFincas.Models;
 
-namespace GesFincas.Repositories; // Asegúrate de que el namespace sea coherente
+namespace GesFincas.Repositories;
 
 public interface IProveedorRepository {
+    Task<IEnumerable<Proveedor>> GetAll();
+    Task<int> Create(Proveedor proveedor);
     Task<IEnumerable<Proveedor>> GetByPiso(int idPiso);
-    Task<int> AddProveedor(Proveedor proveedor); // Definido en la interfaz
+    
     Task<bool> AsignarPiso(int idPiso, int idProveedor); 
 }

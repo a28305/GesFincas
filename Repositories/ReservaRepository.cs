@@ -1,6 +1,6 @@
 using Microsoft.Data.SqlClient;
 using GesFincas.Models;
-using Gesfincas.Repositories; // Asegúrate de que la interfaz esté accesible
+using GesFincas.Repositories; // Asegúrate de que la interfaz esté accesible
 
 namespace GesFincas.Repositories;
 
