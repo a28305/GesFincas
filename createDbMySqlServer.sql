@@ -7,13 +7,7 @@ GO
 -- 2. TABLAS MAESTRAS (Sin dependencias)
 ---------------------------------------------------------
 
-CREATE TABLE Pisos (
-    id_piso INT PRIMARY KEY IDENTITY(1,1),
-    nombre NVARCHAR(100), -- Usado en Piso.cs
-    puerta NVARCHAR(10),
-    bloque NVARCHAR(20),
-    direccion NVARCHAR(255)
-);
+
 
 CREATE TABLE Users (
     id_user INT PRIMARY KEY IDENTITY(1,1),
@@ -22,6 +16,13 @@ CREATE TABLE Users (
     password NVARCHAR(255) NOT NULL,
     role NVARCHAR(20) DEFAULT 'vecino',
     piso NVARCHAR(50) -- Coincide con el modelo User.cs
+);
+CREATE TABLE Pisos (
+    id_piso INT PRIMARY KEY IDENTITY(1,1),
+    nombre NVARCHAR(100), -- Usado en Piso.cs
+    puerta NVARCHAR(10),
+    bloque NVARCHAR(20),
+    direccion NVARCHAR(255)
 );
 
 CREATE TABLE Proveedores (
