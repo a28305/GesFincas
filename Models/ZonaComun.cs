@@ -1,7 +1,8 @@
 namespace GesFincas.Models;
+
 public class ZonaComun {
-    public int Id { get; set; }
-    public string Nombre { get; set; } = string.Empty; // Ej: "Piscina"
+    public int Id_zona { get; set; }
+    public string Nombre { get; set; } = string.Empty; 
     public string Descripcion { get; set; } = string.Empty;
-    public int AforoMaximo { get; set; } // Según tu tabla Zonas_Comunes
+    public int Capacidad_max { get; set; } // Antes era 'AforoMaximo'
 }

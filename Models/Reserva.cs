@@ -1,12 +1,10 @@
-
- namespace Models;
-
-    
+namespace GesFincas.Models;
 
 public class Reserva {
-    public int Id { get; set; }
-    public int UsuarioId { get; set; }
-    public int ZonaId { get; set; }
-    public DateTime FechaReserva { get; set; }
-    public string TramoHorario { get; set; } = string.Empty; // Ej: "10:00 - 12:00"
+    public int Id_reserva { get; set; } 
+    public int Id_user { get; set; }    
+    public int Id_zona { get; set; }   
+    public DateTime Fecha_reserva { get; set; }
+    public string Hora_inicio { get; set; } = string.Empty; 
+    public string Hora_fin { get; set; } = string.Empty;   
 }

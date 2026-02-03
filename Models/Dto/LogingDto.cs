@@ -1,6 +1,7 @@
-namespace GESFINCAS.Models.Dto;
 
-namespace Gesfincas.Models.Dto;
+using System.ComponentModel.DataAnnotations;
+
+namespace GesFincas.Models.Dto;
 
 public class LoginDto {
     [Required]

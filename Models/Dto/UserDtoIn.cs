@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace GesFincas.Models;
+namespace GesFincas.Models.Dto;
 
 public class UserDtoIn {
     [Required]

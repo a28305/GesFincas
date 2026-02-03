@@ -1,4 +1,4 @@
-namespace Gesfincas.Models;
+namespace GesFincas.Models;
 
 public class Proveedor {
     public int Id_proveedor { get; set; }
