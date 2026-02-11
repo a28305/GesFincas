@@ -31,6 +31,7 @@ public class AuthService : IAuthService {
         if (existingUser != null) return false;
 
         var newUser = new User {
+            Name=userDto.Name,
             Email = userDto.Email,
             Password = userDto.Password, // Deberías encriptarla antes de guardar
             Role = "vecino" // Rol por defecto
