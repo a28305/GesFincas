@@ -7,4 +7,6 @@ public interface IPisoService {
     Task<Piso?> ObtenerPorId(int id);
     Task<bool> AsignarVecinoAPiso(UserPiso relacion);
     Task<IEnumerable<User>> ObtenerVecinosDePiso(int idPiso);
+    Task<IEnumerable<Piso>> ObtenerPisosDeUsuario(int idUser);
+    Task<bool> CrearPiso(Piso piso);
 }

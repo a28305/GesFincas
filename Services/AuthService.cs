@@ -60,4 +60,9 @@ public class AuthService : IAuthService {
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+    public async Task<User?> GetUserByEmail(string email) {
+    // Llama a tu repositorio de usuarios para buscar en la tabla 'Users'
+    return await _userRepo.GetByEmail(email);
+
+}
 }
