@@ -11,4 +11,14 @@ public class PisoService : IPisoService {
     public async Task<Piso?> ObtenerPorId(int id) => await _repo.GetById(id);
     public async Task<bool> AsignarVecinoAPiso(UserPiso relacion) => await _repo.AddUserToPiso(relacion);
     public async Task<IEnumerable<User>> ObtenerVecinosDePiso(int idPiso) => await _repo.GetUsersByPiso(idPiso);
+   
+    public async Task<IEnumerable<Piso>> ObtenerPisosDeUsuario(int idUser) {
+    // Llama al repositorio para hacer la consulta en la tabla intermedia
+    return await _repo.GetPisosByUser(idUser); 
+}
+public async Task<bool> CrearPiso(Piso piso) {
+        // Aquí podrías añadir lógica adicional (validar que el nombre no esté vacío, etc.)
+        return await _repo.CrearPiso(piso);
+
+}
 }

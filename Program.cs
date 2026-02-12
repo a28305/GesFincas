@@ -7,11 +7,22 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. CONFIGURACIÓN DE SERVICIOS (Antes del Build)
+// 1. CONFIGURACIÓN DE SERVICIOS
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// Configuración de Swagger para que acepte el Token JWT
+// --- CONFIGURACIÓN DE CORS (Corregida) ---
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowVueApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173") // Tu puerto de Vue
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
+// Configuración de Swagger
 builder.Services.AddSwaggerGen(c => {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "GesFincas API", Version = "v1" });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
@@ -31,7 +42,7 @@ builder.Services.AddSwaggerGen(c => {
     });
 });
 
-// Registro de Repositorios
+// Registro de Repositorios y Services (Mantenemos tus inyecciones)
 builder.Services.AddScoped<IAnuncioRepository, AnuncioRepository>();
 builder.Services.AddScoped<IIncidenciaRepository, IncidenciaRepository>();
 builder.Services.AddScoped<IPagoRepository, PagoRepository>();
@@ -42,7 +53,6 @@ builder.Services.AddScoped<IDocumentacionRepository, DocumentacionRepository>();
 builder.Services.AddScoped<IZonaComunRepository, ZonaComunRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
-// Registro de Services
 builder.Services.AddScoped<IAnuncioService, AnuncioService>();
 builder.Services.AddScoped<IIncidenciaService, IncidenciaService>();
 builder.Services.AddScoped<IPagoService, PagoService>();
@@ -50,7 +60,7 @@ builder.Services.AddScoped<IReservaService, ReservaService>();
 builder.Services.AddScoped<IPisoService, PisoService>();
 builder.Services.AddScoped<IProveedorService, ProveedorService>();
 builder.Services.AddScoped<IDocumentacionService, DocumentacionService>();
-builder.Services.AddScoped<IAuthService, AuthService>(); // El que ya tenías
+builder.Services.AddScoped<IAuthService, AuthService>(); 
 builder.Services.AddScoped<IUserService, UserService>();
 
 // Configuración de Autenticación JWT
@@ -75,16 +85,21 @@ builder.Services.AddAuthorization();
 // 2. CONSTRUCCIÓN DE LA APP
 var app = builder.Build();
 
-// 3. CONFIGURACIÓN DEL PIPELINE (Middleware)
+// --- ORDEN DEL MIDDLEWARE (Vital para el TFG) ---
+
+// 1. Swagger primero para pruebas
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+// 2. CORS DEBE IR AQUÍ (Antes de redirección y auth)
+app.UseCors("AllowVueApp");
+
 app.UseHttpsRedirection();
 
-// El orden aquí es VITAL: primero Autenticación, luego Autorización
+// 3. Autenticación y Autorización
 app.UseAuthentication(); 
 app.UseAuthorization();
 

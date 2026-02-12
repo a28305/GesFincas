@@ -31,6 +31,7 @@ public class AuthService : IAuthService {
         if (existingUser != null) return false;
 
         var newUser = new User {
+            Name=userDto.Name,
             Email = userDto.Email,
             Password = userDto.Password, // Deberías encriptarla antes de guardar
             Role = "vecino" // Rol por defecto
@@ -59,4 +60,9 @@ public class AuthService : IAuthService {
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+    public async Task<User?> GetUserByEmail(string email) {
+    // Llama a tu repositorio de usuarios para buscar en la tabla 'Users'
+    return await _userRepo.GetByEmail(email);
+
+}
 }
