@@ -37,5 +37,13 @@ public class PisosController : ControllerBase {
 public async Task<IActionResult> Create([FromBody] Piso nuevoPiso) {
     var exito = await _service.CrearPiso(nuevoPiso); 
     return exito ? Ok("Piso creado correctamente") : BadRequest("Error al crear el piso");
+    
+}
+[HttpGet("mi-vivienda/{userId}")]
+public async Task<IActionResult> GetMiVivienda(int userId) {
+    var vivienda = await _service.ObtenerPisoPorUsuario(userId);
+    if (vivienda == null) return NotFound("No se encontró vivienda asignada");
+    
+    return Ok(vivienda);
 }
 }

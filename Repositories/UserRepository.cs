@@ -26,7 +26,7 @@ public class UserRepository : IUserRepository {
                 Email = reader["email"].ToString()!,
                 Password = reader["password"].ToString()!,
                 Role = reader["role"].ToString()!,
-                Piso = reader["piso"]?.ToString() // Opcional según tu modelo
+               
             };
         }
         return null;
@@ -42,7 +42,7 @@ public class UserRepository : IUserRepository {
         cmd.Parameters.AddWithValue("@email", user.Email);
         cmd.Parameters.AddWithValue("@pass", user.Password);
         cmd.Parameters.AddWithValue("@role", user.Role);
-        cmd.Parameters.AddWithValue("@piso", (object)user.Piso ?? DBNull.Value);
+       
 
         await conn.OpenAsync();
         return Convert.ToInt32(await cmd.ExecuteScalarAsync());

@@ -1,5 +1,7 @@
 using Microsoft.Data.SqlClient;
 using GesFincas.Models;
+using GesFincas.Models.Dto;
+
 
 namespace GesFincas.Repositories;
 
@@ -46,14 +48,12 @@ public class PisoRepository : IPisoRepository {
     public async Task<bool> AddUserToPiso(UserPiso relacion) {
         using var conn = new SqlConnection(_connectionString);
         // ¡OJO! Verifica si tu tabla es 'UserPiso' o 'User_Pisos' en SQL Server
-        var sql = "INSERT INTO UserPiso (id_user, id_piso,puerta,bloque) VALUES (@uid, @pid,@puerta,@bloque)";
+        var sql = "INSERT INTO UserPiso (id_user, id_piso) VALUES (@uid, @pid)";
         using var cmd = new SqlCommand(sql, conn);
         
         // Usamos los nombres de propiedad que definiste: Id_user e Id_piso
         cmd.Parameters.AddWithValue("@uid", relacion.Id_user);
         cmd.Parameters.AddWithValue("@pid", relacion.Id_piso);
-        cmd.Parameters.AddWithValue("@puerta", (object)relacion.Puerta ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@bloque", (object)relacion.Bloque ?? DBNull.Value);
         
         await conn.OpenAsync();
         try {
@@ -121,5 +121,27 @@ public async Task<bool> CrearPiso(Piso piso) {
     
     await conn.OpenAsync();
     return await cmd.ExecuteNonQueryAsync() > 0;
+}
+public async Task<MiPisoDto?> GetDetallesPisoByUser(int userId) {
+    using var conn = new SqlConnection(_connectionString);
+    // Unimos la tabla de Pisos con la de UserPiso para tener el nombre y la puerta juntos
+    var sql = @"SELECT p.nombre as Nombre, p.direccion 
+                FROM Pisos p 
+                INNER JOIN UserPiso up ON p.id_piso = up.id_piso 
+                WHERE up.id_user = @uid";
+                
+    using var cmd = new SqlCommand(sql, conn);
+    cmd.Parameters.AddWithValue("@uid", userId);
+    
+    await conn.OpenAsync();
+    using var reader = await cmd.ExecuteReaderAsync();
+    
+    if (await reader.ReadAsync()) {
+        return new MiPisoDto {
+            Nombre = reader["Nombre"].ToString() ?? "",
+            Direccion = reader["direccion"].ToString() ?? ""
+        };
+    }
+    return null;
 }
 }

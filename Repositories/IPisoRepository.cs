@@ -1,4 +1,6 @@
 using GesFincas.Models;
+using GesFincas.Models.Dto;
+
 
 namespace GesFincas.Repositories;
 
@@ -9,5 +11,7 @@ public interface IPisoRepository {
     Task<IEnumerable<User>> GetUsersByPiso(int idPiso); // Para ObtenerVecinosDePiso()
     Task<IEnumerable<Piso>> GetPisosByUser(int idUser);
     Task<bool> CrearPiso(Piso piso); 
+    Task<MiPisoDto?>GetDetallesPisoByUser(int userId);
+
     
 }
