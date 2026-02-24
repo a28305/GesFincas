@@ -35,7 +35,7 @@ public class UserRepository : IUserRepository {
     public async Task<int> AddUser(User user) {
         using var conn = new SqlConnection(_connectionString);
         // Añadimos 'name' a la inserción
-        var sql = "INSERT INTO Users (name, email, password, role, piso) VALUES (@name, @email, @pass, @role, @piso); SELECT SCOPE_IDENTITY();";
+        var sql = "INSERT INTO Users (name, email, password, role) VALUES (@name, @email, @pass, @role); SELECT SCOPE_IDENTITY();";
         using var cmd = new SqlCommand(sql, conn);
         
         cmd.Parameters.AddWithValue("@name", user.Name);
