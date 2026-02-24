@@ -1,4 +1,5 @@
 using GesFincas.Models;
+using GesFincas.Models.Dto;
 using GesFincas.Repositories;
 
 namespace GesFincas.Services;
@@ -16,9 +17,12 @@ public class PisoService : IPisoService {
     // Llama al repositorio para hacer la consulta en la tabla intermedia
     return await _repo.GetPisosByUser(idUser); 
 }
-public async Task<bool> CrearPiso(Piso piso) {
+    public async Task<bool> CrearPiso(Piso piso) {
         // Aquí podrías añadir lógica adicional (validar que el nombre no esté vacío, etc.)
         return await _repo.CrearPiso(piso);
-
-}
+    }
+    public async Task<MiPisoDto?>ObtenerPisoPorUsuario(int userId)
+    {
+        return await _repo.GetDetallesPisoByUser(userId);
+    }
 }

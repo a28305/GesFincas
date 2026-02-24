@@ -15,13 +15,11 @@ CREATE TABLE Users (
     email NVARCHAR(100) UNIQUE NOT NULL,
     password NVARCHAR(255) NOT NULL,
     role NVARCHAR(20) DEFAULT 'vecino',
-    piso NVARCHAR(50) -- Coincide con el modelo User.cs
+  
 );
 CREATE TABLE Pisos (
     id_piso INT PRIMARY KEY IDENTITY(1,1),
     nombre NVARCHAR(100), -- Usado en Piso.cs
-    puerta NVARCHAR(10),
-    bloque NVARCHAR(20),
     direccion NVARCHAR(255)
 );
 
@@ -96,6 +94,8 @@ CREATE TABLE Documentacion (
 CREATE TABLE UserPiso (
     id_user INT FOREIGN KEY REFERENCES Users(id_user),
     id_piso INT FOREIGN KEY REFERENCES Pisos(id_piso),
+     bloque NVARCHAR(20),
+    direccion NVARCHAR(255),
     PRIMARY KEY (id_user, id_piso) --
 );
 
