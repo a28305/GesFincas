@@ -16,12 +16,20 @@ public class IncidenciasController : ControllerBase {
 
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] Incidencia incidencia) {
-        var id = await _service.ReportarIncidencia(incidencia);
-        return Ok(new { id = id, mensaje = "Incidencia reportada correctamente" });
+    // Asegúrate de que incidencia.id_piso llegue con valor desde el ModalNuevaIncidencia.vue
+    var id = await _service.ReportarIncidencia(incidencia);
+    return Ok(new { id = id, mensaje = "Incidencia reportada correctamente" });
     }
 
     [HttpPatch("{id}/estado")]
     [Authorize(Roles = "admin")]
     public async Task<IActionResult> PatchEstado(int id, [FromBody] string nuevoEstado) => 
         Ok(await _service.CambiarEstado(id, nuevoEstado));
+        [HttpGet("piso/{idPiso}")]
+public async Task<IActionResult> GetByPiso(int idPiso) 
+{
+    // El servicio debe filtrar: _context.Incidencias.Where(x => x.id_piso == idPiso)
+    var lista = await _service.ListarIncidenciasPorPiso(idPiso); 
+    return Ok(lista);
+}
 }
