@@ -6,4 +6,5 @@ public class Anuncio {
     public DateTime FechaPublicacion { get; set; } = DateTime.Now;
     public string Prioridad { get; set; } = "Baja"; // Ej: "Urgente", "Informativa"
     public string Foto_url { get; set; } = string.Empty;
+    public int? Id_piso { get; set; } 
 }

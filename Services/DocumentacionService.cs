@@ -7,6 +7,7 @@ public class DocumentacionService : IDocumentacionService {
     private readonly IDocumentacionRepository _repo;
     public DocumentacionService(IDocumentacionRepository repo) => _repo = repo;
 
-    public async Task<IEnumerable<Documentacion>> ObtenerDocumentosPiso(int idPiso) => await _repo.GetByPiso(idPiso);
-    public async Task<int> SubirArchivo(Documentacion doc) => await _repo.UploadDocumento(doc);
+    public async Task<IEnumerable<Documentacion>> ObtenerPorPiso(int idPiso) => await _repo.GetByPiso(idPiso);
+    public async Task<int> CrearDocumento(Documentacion doc) => await _repo.Create(doc);
+    public async Task<bool> EliminarDocumento(int id) => await _repo.Delete(id);
 }
