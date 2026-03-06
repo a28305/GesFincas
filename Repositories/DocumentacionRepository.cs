@@ -21,7 +21,7 @@ public class DocumentacionRepository : IDocumentacionRepository {
         await conn.OpenAsync();
         using var reader = await cmd.ExecuteReaderAsync();
         while (await reader.ReadAsync()) {
-            lista.Add(new Documento {
+            lista.Add(new Documentacion {
                 Id_documento = (int)reader["id_documento"],
                 Titulo = reader["titulo"]?.ToString() ?? "",
                 Categoria = reader["categoria"]?.ToString() ?? "General",
@@ -34,7 +34,7 @@ public class DocumentacionRepository : IDocumentacionRepository {
         return lista;
     }
 
-    public async Task<int> Create(Documento doc) {
+    public async Task<int> Create(Documentacion doc) {
         using var conn = new SqlConnection(_connectionString);
         var sql = @"INSERT INTO Documentacion (titulo, categoria, descripcion, archivo_url, fecha_subida, id_piso)
                     VALUES (@t, @c, @d, @a, @f, @pid); SELECT SCOPE_IDENTITY();";

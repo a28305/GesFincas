@@ -12,6 +12,7 @@ public interface IPisoRepository {
     Task<IEnumerable<Piso>> GetPisosByUser(int idUser);
     Task<bool> CrearPiso(Piso piso); 
     Task<MiPisoDto?>GetDetallesPisoByUser(int userId);
+    Task<bool> Delete(int id);
 
     
 }

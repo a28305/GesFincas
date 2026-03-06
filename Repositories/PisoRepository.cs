@@ -141,4 +141,18 @@ public class PisoRepository : IPisoRepository {
         }
         return null;
     }
+    public async Task<bool> Delete(int id) {
+    using var conn = new SqlConnection(_connectionString);
+    await conn.OpenAsync();
+    
+    // Borrar relaciones primero
+    using var cmd1 = new SqlCommand("DELETE FROM UserPiso WHERE id_piso = @id", conn);
+    cmd1.Parameters.AddWithValue("@id", id);
+    await cmd1.ExecuteNonQueryAsync();
+    
+    // Borrar el piso
+    using var cmd2 = new SqlCommand("DELETE FROM Pisos WHERE id_piso = @id", conn);
+    cmd2.Parameters.AddWithValue("@id", id);
+    return await cmd2.ExecuteNonQueryAsync() > 0;
+}
 }
