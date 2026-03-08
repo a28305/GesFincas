@@ -52,6 +52,7 @@ builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
 builder.Services.AddScoped<IDocumentacionRepository, DocumentacionRepository>();
 builder.Services.AddScoped<IZonaComunRepository, ZonaComunRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IMensajeRepository, MensajeRepository>();
 
 builder.Services.AddScoped<IAnuncioService, AnuncioService>();
 builder.Services.AddScoped<IIncidenciaService, IncidenciaService>();
@@ -63,6 +64,7 @@ builder.Services.AddScoped<IDocumentacionService, DocumentacionService>();
 builder.Services.AddScoped<IZonaComunService, ZonaComunService>();
 builder.Services.AddScoped<IAuthService, AuthService>(); 
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IMensajeService, MensajeService>();
 
 // Configuración de Autenticación JWT
 var jwtSettings = builder.Configuration.GetSection("JWT");

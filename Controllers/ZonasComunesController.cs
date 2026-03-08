@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using GesFincas.Models;
 using GesFincas.Services;
+namespace GesFincas.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
