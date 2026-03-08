@@ -16,7 +16,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowVueApp", policy =>
     {
-        policy.WithOrigins("http://localhost:5173") // Tu puerto de Vue
+        policy.WithOrigins("http://localhost:5175") // Tu puerto de Vue
               .AllowAnyMethod()
               .AllowAnyHeader();
     });
