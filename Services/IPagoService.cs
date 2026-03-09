@@ -3,6 +3,9 @@ using GesFincas.Models;
 namespace GesFincas.Services;
 
 public interface IPagoService {
-    Task<IEnumerable<Pago>> ObtenerPagosUsuario(int userId);
-    Task<bool> PagarCuota(int idPago);
+    Task<IEnumerable<Pago>> ObtenerPorUsuario(int userId);
+    Task<IEnumerable<object>> ObtenerPorPiso(int idPiso);
+    Task<int> CrearPago(Pago pago);
+    Task<bool> MarcarPagado(int idPago);
+    Task<bool> EliminarPago(int idPago);
 }

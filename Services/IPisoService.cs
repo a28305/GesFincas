@@ -12,4 +12,5 @@ public interface IPisoService {
     Task<IEnumerable<Piso>> ObtenerPisosDeUsuario(int idUser);
     Task<bool> CrearPiso(Piso piso);
     Task<MiPisoDto?> ObtenerPisoPorUsuario(int userId);
+    Task<bool> EliminarPiso(int id);
 }

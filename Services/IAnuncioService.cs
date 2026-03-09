@@ -7,4 +7,5 @@ public interface IAnuncioService {
     Task<Anuncio?> ObtenerPorId(int id);
     Task<int> CrearAnuncio(Anuncio anuncio);
     Task<bool> EliminarAnuncio(int id);
+    Task<IEnumerable<Anuncio>> ObtenerPorPiso(int idPiso);
 }

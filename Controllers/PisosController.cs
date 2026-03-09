@@ -46,4 +46,14 @@ public async Task<IActionResult> GetMiVivienda(int userId) {
     
     return Ok(vivienda);
 }
+[HttpDelete("{id}")]
+[Authorize(Roles = "admin")]
+public async Task<IActionResult> Delete(int id) {
+    try {
+        var exito = await _service.EliminarPiso(id);
+        return exito ? Ok("Piso eliminado") : NotFound("Piso no encontrado");
+    } catch {
+        return BadRequest("No se puede eliminar: tiene datos asociados");
+    }
+}
 }

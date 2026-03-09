@@ -45,6 +45,7 @@ public async Task<IActionResult> Login(LoginDto loginDto) {
         hasPisos = tienePisos,
         userId = user.Id_user,
         role= user.Role,
-        name=user.Name
+        name=user.Name,
+        email    = user.Email
     });
 }}

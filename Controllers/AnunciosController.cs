@@ -14,8 +14,14 @@ public class AnunciosController : ControllerBase {
     [HttpGet]
     public async Task<IActionResult> Get() => Ok(await _service.ObtenerTodos());
 
+    // NUEVO: Obtener anuncios por piso
+    [HttpGet("piso/{idPiso}")]
+    [Authorize]
+    public async Task<IActionResult> GetByPiso(int idPiso) => 
+        Ok(await _service.ObtenerPorPiso(idPiso));
+
     [HttpPost]
-    [Authorize(Roles = "admin")] // Solo el administrador puede publicar
+    [Authorize(Roles = "admin")]
     public async Task<IActionResult> Post([FromBody] Anuncio anuncio) {
         var id = await _service.CrearAnuncio(anuncio);
         return CreatedAtAction(nameof(Get), new { id = id }, anuncio);

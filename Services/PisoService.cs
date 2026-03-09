@@ -25,4 +25,5 @@ public class PisoService : IPisoService {
     {
         return await _repo.GetDetallesPisoByUser(userId);
     }
+    public async Task<bool> EliminarPiso(int id) => await _repo.Delete(id);
 }

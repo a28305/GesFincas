@@ -16,7 +16,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowVueApp", policy =>
     {
-        policy.WithOrigins("http://localhost:5173") // Tu puerto de Vue
+        policy.WithOrigins("http://localhost:5175") // Tu puerto de Vue
               .AllowAnyMethod()
               .AllowAnyHeader();
     });
@@ -52,6 +52,7 @@ builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
 builder.Services.AddScoped<IDocumentacionRepository, DocumentacionRepository>();
 builder.Services.AddScoped<IZonaComunRepository, ZonaComunRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IMensajeRepository, MensajeRepository>();
 
 builder.Services.AddScoped<IAnuncioService, AnuncioService>();
 builder.Services.AddScoped<IIncidenciaService, IncidenciaService>();
@@ -60,8 +61,10 @@ builder.Services.AddScoped<IReservaService, ReservaService>();
 builder.Services.AddScoped<IPisoService, PisoService>();
 builder.Services.AddScoped<IProveedorService, ProveedorService>();
 builder.Services.AddScoped<IDocumentacionService, DocumentacionService>();
+builder.Services.AddScoped<IZonaComunService, ZonaComunService>();
 builder.Services.AddScoped<IAuthService, AuthService>(); 
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IMensajeService, MensajeService>();
 
 // Configuración de Autenticación JWT
 var jwtSettings = builder.Configuration.GetSection("JWT");
